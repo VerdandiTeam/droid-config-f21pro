@@ -23,6 +23,9 @@ Requires: libhybris-libEGL
 Requires: libhybris-libGLESv2
 Requires: libhybris-libwayland-egl
 
+# Fixes Qt crash due to TLS slots conflicts
+Requires: libtls-padding
+
 # Sensors
 Requires: hybris-libsensorfw-qt5
 
