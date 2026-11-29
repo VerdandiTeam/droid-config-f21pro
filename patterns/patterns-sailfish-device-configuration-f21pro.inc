@@ -35,7 +35,27 @@ Requires: geoclue-provider-mlsdb
 
 # Devices with 2G or more memory should also include this booster
 # to improve camera startup times and the like
-#Requires: mapplauncherd-booster-silica-qt5-media
+Requires: mapplauncherd-booster-silica-qt5-media
+
+# Remove busybox
+Requires: gnu-bash
+Requires: gnu-coreutils
+Requires: gnu-diffutils
+Requires: gnu-findutils
+Requires: gnu-grep
+Requires: gnu-gzip
+Requires: gnu-sed
+Requires: gnu-tar
+Requires: gnu-which
+Obsoletes: busybox-symlinks-bash
+Obsoletes: busybox-symlinks-coreutils
+Obsoletes: busybox-symlinks-diffutils
+Obsoletes: busybox-symlinks-findutils
+Obsoletes: busybox-symlinks-grep
+Obsoletes: busybox-symlinks-gzip
+Obsoletes: busybox-symlinks-sed
+Obsoletes: busybox-symlinks-tar
+Obsoletes: busybox-symlinks-which
 
 %description -n patterns-sailfish-device-configuration-f21pro
 Pattern with packages for f21pro configurations
