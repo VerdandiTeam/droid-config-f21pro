@@ -13,10 +13,14 @@
 Provides: usb-moded-configs
 Obsoletes: usb-moded-defaults
 
+Provides: ofono-configs
+Obsoletes: ofono-configs-mer
+Obsoletes: ofono-configs-binder
+
 # Pixel ratio 1.0 was originally jolla phone with 245ppi, and the devices
 # should roughly have their ppi compared to that. Large displays can use
 # bigger ratio if seen fit. Values are with 0.25 increments.
-%define pixel_ratio 0.75
+%define pixel_ratio 0.50
 
 %define android_version_major 11
 

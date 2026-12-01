@@ -1,0 +1,116 @@
+#### sharks-dev manually adding all these bits from $ANDROID_ROOT/vendor/duoqin/f21pro/proprietary/vendor/ueventd.rc
+# OTP
+KERNEL=="otp", MODE="0660", GROUP="system", OWNER="system"
+KERNEL=="otp", SUBSYSTEM=="block", MODE="0660", GROUP="system", OWNER="root"
+
+# Connectivity
+KERNEL=="stpwmt", MODE="0660", GROUP="system", OWNER="system"
+KERNEL=="wmtdetect", MODE="0660", GROUP="system", OWNER="system"
+KERNEL=="fw_log_wmt", MODE="0660", GROUP="system", OWNER="system"
+
+# BT
+KERNEL=="stpbt", MODE="0660", GROUP="bluetooth", OWNER="bluetooth"
+KERNEL=="fw_log_bt", MODE="0660", GROUP="bluetooth", OWNER="bluetooth"
+
+# GPS
+KERNEL=="stpgps", MODE="0660", GROUP="gps", OWNER="gps"
+KERNEL=="gps", MODE="0660", GROUP="system", OWNER="gps"
+KERNEL=="fw_log_gps", MODE="0660", GROUP="gps", OWNER="gps"
+
+# WIFI
+KERNEL=="wmtWifi", MODE="0660", GROUP="wifi", OWNER="wifi"
+KERNEL=="fw_log_wifi", MODE="0660", GROUP="wifi", OWNER="wifi"
+
+# FMRadio
+KERNEL=="fm", MODE="0660", GROUP="media", OWNER="media"
+
+# NFC
+KERNEL=="st21nfc", MODE="0660", GROUP="radio", OWNER="nfc"
+KERNEL=="st54spi", MODE="0660", GROUP="secure_element", OWNER="secure_element"
+
+# MTK BTIF driver
+KERNEL=="btif", MODE="0660", GROUP="system", OWNER="system"
+
+# Trusty driver
+KERNEL=="trusty-ipc-dev0", MODE="0660", GROUP="system", OWNER="system"
+
+# RPMB (for Trusty)
+KERNEL=="mmcblk0rpmb", MODE="0660", GROUP="system", OWNER="root"
+
+# TrustonicTEE driver
+KERNEL=="mobicore", MODE="0600", GROUP="system", OWNER="system"
+KERNEL=="mobicore-user", MODE="0666", GROUP="system", OWNER="system"
+KERNEL=="t-base-tui", MODE="0666", GROUP="system", OWNER="system"
+
+# add the read write right of ttyUSB*
+SUBSYSTEM=="usb", MODE="0660", GROUP="usb", OWNER="root"
+KERNEL=="ttyUSB0", MODE="0660", GROUP="radio", OWNER="radio"
+KERNEL=="ttyUSB1", MODE="0660", GROUP="radio", OWNER="radio"
+KERNEL=="ttyUSB2", MODE="0660", GROUP="radio", OWNER="radio"
+KERNEL=="ttyUSB3", MODE="0660", GROUP="radio", OWNER="radio"
+KERNEL=="ttyUSB4", MODE="0660", GROUP="radio", OWNER="radio"
+
+# Anyone can read the logs, but if they're not in the "logs"
+# group, then they'll only see log entries for their UID.
+KERNEL=="ksystem", MODE="0600", GROUP="log", OWNER="root"
+
+KERNEL=="ccci*", MODE="0660", GROUP="radio", OWNER="radio"
+KERNEL=="ttyC*", MODE="0660", GROUP="radio", OWNER="radio"
+DEVPATH=="/sys/kernel/ccci", ATTR{modem_info}="0644", GROUP="radio", OWNER="radio"
+DEVPATH=="/sys/kernel/ccci", ATTR{md1_postfix}="0644", GROUP="radio", OWNER="radio"
+DEVPATH=="/sys/kernel/ccci", ATTR{md2_postfix}="0644", GROUP="radio", OWNER="radio"
+KERNEL=="eemcs*", MODE="0660", GROUP="radio", OWNER="radio"
+KERNEL=="emd*", MODE="0660", GROUP="radio", OWNER="radio"
+KERNEL=="ccci_pcm_rx", MODE="0660", GROUP="audio", OWNER="audio"
+KERNEL=="ccci_pcm_tx", MODE="0660", GROUP="audio", OWNER="audio"
+KERNEL=="ccci_aud", MODE="0660", GROUP="audio", OWNER="audio"
+KERNEL=="ccci2_aud", MODE="0660", GROUP="audio", OWNER="audio"
+KERNEL=="ccci3_aud", MODE="0660", GROUP="audio", OWNER="audio"
+KERNEL=="ccci_raw_audio", MODE="0660", GROUP="audio", OWNER="audio"
+KERNEL=="ccci3_raw_audio", MODE="0660", GROUP="audio", OWNER="audio"
+KERNEL=="eemcs_aud", MODE="0660", GROUP="audio", OWNER="audio"
+KERNEL=="irtx", MODE="0660", GROUP="system", OWNER="system"
+KERNEL=="ir-learning", MODE="0660", GROUP="system", OWNER="system"
+# SGX device node
+KERNEL=="pvrsrvkm", MODE="0666", GROUP="root", OWNER="root"
+KERNEL=="pvr_sync", MODE="0666", GROUP="root", OWNER="root"
+
+DEVPATH=="/sys/devices/platform/leds-mt65xx/leds/green", ATTR{delay_on}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/devices/platform/leds-mt65xx/leds/green", ATTR{delay_off}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/devices/platform/leds-mt65xx/leds/red", ATTR{delay_on}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/devices/platform/leds-mt65xx/leds/red", ATTR{delay_off}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/devices/platform/leds-mt65xx/leds/blue", ATTR{delay_on}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/devices/platform/leds-mt65xx/leds/blue", ATTR{delay_off}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/class/leds/green", ATTR{delay_on}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/class/leds/green", ATTR{delay_off}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/class/leds/red", ATTR{delay_on}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/class/leds/red", ATTR{delay_off}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/class/leds/blue", ATTR{delay_on}="0664", GROUP="system", OWNER="system"
+DEVPATH=="/sys/class/leds/blue", ATTR{delay_off}="0664", GROUP="system", OWNER="system"
+
+#GPIO
+KERNEL=="mtgpio", MODE="0600", GROUP="root", OWNER="radio"
+
+#FOR VIA MODEM
+KERNEL=="ttySDIO*", MODE="0660", GROUP="sdcard_rw", OWNER="radio"
+KERNEL=="ttyRB*", MODE="0660", GROUP="radio", OWNER="radio"
+
+# Mali node
+KERNEL=="mali", MODE="0666", GROUP="graphics", OWNER="system"
+
+# Change ION driver permission
+KERNEL=="ion", MODE="0666", GROUP="graphics", OWNER="system"
+
+#touch
+KERNEL=="touch", MODE="0660", GROUP="system", OWNER="root"
+KERNEL=="hotknot", MODE="0660", GROUP="system", OWNER="root"
+
+#hang_detect
+KERNEL=="RT_Monitor", MODE="0660", GROUP="system", OWNER="system"
+KERNEL=="kick_powerkey", MODE="0660", GROUP="system", OWNER="system"
+
+#MTK In-House TEE
+KERNEL=="ttyACM0", MODE="0660", GROUP="radio", OWNER="radio"
+
+# TrustKernel add
+KERNEL=="tkcoredrv", MODE="0600", GROUP="system", OWNER="system"
