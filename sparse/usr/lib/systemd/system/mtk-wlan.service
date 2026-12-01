@@ -1,0 +1,12 @@
+[Unit]
+Description=Bring up MTK Wi-Fi
+After=droid-hal-init.service
+Requires=droid-hal-init.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/droid/mtk-wlan-up.sh
+
+[Install]
+WantedBy=multi-user.target
