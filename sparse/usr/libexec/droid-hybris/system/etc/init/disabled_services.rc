@@ -70,3 +70,6 @@ service usbd usbd_HYBRIS_DISABLED
 service vendor.usb-hal-1-1 android.hardware.usb@1.1-service-mediatekv2_HYBRIS_DISABLED
     disabled
     override
+service statsd statsd_HYBRIS_DISABLED
+    disabled
+    override
