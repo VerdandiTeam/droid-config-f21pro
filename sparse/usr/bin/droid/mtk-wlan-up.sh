@@ -8,6 +8,9 @@ until [ "$(getprop vendor.connsys.driver.ready)" = yes ]; do
     sleep 1
 done
 
+# Bluetooth char dev (/dev/stpbt) for the BT HAL; independent of Wi-Fi
+modprobe bt_drv || echo "bt_drv load failed" >&2
+
 modprobe -a wmt_chrdev_wifi wlan_drv_gen4m || exit 1
 
 n=0
