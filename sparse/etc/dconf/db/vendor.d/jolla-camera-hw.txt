@@ -1,0 +1,15 @@
+[apps/jolla-camera/primary/image]
+focusDistanceValues=[4]
+focusDistance=4
+
+[apps/jolla-camera/secondary/image]
+focusDistanceValues=[4]
+focusDistance=4
+
+[apps/jolla-camera/primary/video]
+focusDistanceValues=[4]
+focusDistance=4
+
+[apps/jolla-camera/secondary/video]
+focusDistanceValues=[4]
+focusDistance=4
