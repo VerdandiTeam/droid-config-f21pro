@@ -19,5 +19,24 @@ until [ -e /dev/wmtWifi ]; do
     sleep 1
 done
 
+# Hand the NVRAM (MAC, calibration) to the driver before power-on: probe reads
+# it once, and without it gen4m makes up an F0:D7:AA:<timetick> MAC every boot.
+# wlan_assistant does this on Android too, but it polls /dev/wmtWifi and loses
+# the race against the power-on below. Header + data must be one write().
+NVRAM=/mnt/vendor/nvdata/APCFG/APRDEB/WIFI
+n=0
+until [ -r $NVRAM ]; do
+    n=$((n+1)); [ $n -ge 30 ] && break
+    sleep 1
+done
+if [ -r $NVRAM ]; then
+    { printf 'WR-BUF:NVRAM'; cat $NVRAM; } > /run/wifi-nvram.buf
+    dd if=/run/wifi-nvram.buf of=/dev/wmtWifi bs=16k 2>/dev/null ||
+        echo "NVRAM write to driver failed" >&2
+    rm -f /run/wifi-nvram.buf
+else
+    echo "$NVRAM missing, Wi-Fi MAC will be random" >&2
+fi
+
 # power on Wi-Fi (done by the Wi-Fi HAL on Android); creates wlan0
 echo 1 > /dev/wmtWifi
