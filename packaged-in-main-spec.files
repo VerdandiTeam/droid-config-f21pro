@@ -1,0 +1,2 @@
+# /odm mount points are bind-mounted over at runtime; packaged as %ghost via extra-files.files
+^/odm/

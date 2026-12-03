@@ -1,0 +1,9 @@
+
+%ghost /odm/lib/libandroidicu.so
+%ghost /odm/lib/libicui18n.so
+%ghost /odm/lib/libicuuc.so
+%ghost /odm/lib/libnativehelper.so
+%ghost /odm/lib64/libandroidicu.so
+%ghost /odm/lib64/libicui18n.so
+%ghost /odm/lib64/libicuuc.so
+%ghost /odm/lib64/libnativehelper.so

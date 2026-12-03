@@ -24,6 +24,16 @@ Obsoletes: ofono-configs-binder
 
 %define android_version_major 11
 
+# /odm/lib*/*.so are empty mount points for bind mounts of read-only /system
+# libs. They are %%ghost (extra-files.files) so upgrades don't write through
+# the active bind mounts; create the missing ones here instead.
+%define additional_post_scripts \
+for u in /usr/lib/systemd/system/odm-lib*.mount; do \
+  f=$(sed -n 's/^Where=//p' "$u"); \
+  [ -n "$f" ] || continue; \
+  [ -e "$f" ] || { mkdir -p "${f%%/*}" && touch "$f"; } || : ; \
+done
+
 %include droid-configs-device/droid-configs.inc
 %include patterns/patterns-sailfish-device-adaptation-f21pro.inc
 %include patterns/patterns-sailfish-device-configuration-f21pro.inc
