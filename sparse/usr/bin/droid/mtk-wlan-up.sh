@@ -30,7 +30,9 @@ until [ -r $NVRAM ]; do
     sleep 1
 done
 if [ -r $NVRAM ]; then
-    { printf 'WR-BUF:NVRAM'; cat $NVRAM; } > /run/wifi-nvram.buf
+    # like wlan_assistant: drop the 2-byte NVRAM checksum at the end
+    size=$(($(stat -c %s $NVRAM) - 2))
+    { printf 'WR-BUF:NVRAM'; head -c $size $NVRAM; } > /run/wifi-nvram.buf
     dd if=/run/wifi-nvram.buf of=/dev/wmtWifi bs=16k 2>/dev/null ||
         echo "NVRAM write to driver failed" >&2
     rm -f /run/wifi-nvram.buf
