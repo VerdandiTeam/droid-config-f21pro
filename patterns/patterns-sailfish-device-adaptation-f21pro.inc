@@ -13,6 +13,7 @@ Requires: droid-config-f21pro-policy-settings
 Requires: droid-config-f21pro-preinit-plugin
 Requires: droid-config-f21pro-flashing
 Requires: droid-config-f21pro-bluez5
+Requires: bluebinder
 Requires: droid-hal-version-f21pro
 
 # For mount partitions
