@@ -17,10 +17,12 @@ Provides: ofono-configs
 Obsoletes: ofono-configs-mer
 Obsoletes: ofono-configs-binder
 
+%define ofono_enable_plugins bluez5,hfp_ag_bluez5
+
 # Pixel ratio 1.0 was originally jolla phone with 245ppi, and the devices
 # should roughly have their ppi compared to that. Large displays can use
 # bigger ratio if seen fit. Values are with 0.25 increments.
-%define pixel_ratio 0.50
+%define pixel_ratio 0.75
 
 %define android_version_major 11
 
