@@ -1,0 +1,6 @@
+AUTHOR=sharks
+EMAIL=sharks.dev.000@gmail.com
+BROKEN=Video playback,T9 typing,USB,Earpiece Speaker
+FEATURES=Dumphone,T9 keypad,Touchscreen
+DEVICE=F21 Pro
+URL=https://github.com/sharks-dev/sailfish-on-duoqin-f21pro
