@@ -1,0 +1,3 @@
+# MTK rild queues incoming SMS while vold.decrypt is trigger_restart_min_framework
+on property:vold.decrypt=trigger_restart_min_framework
+    setprop vold.decrypt sfos
