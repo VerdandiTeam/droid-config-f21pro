@@ -35,6 +35,9 @@ Requires: ofono-binder-plugin
 Requires: ofono-binder-plugin-ext-mtk
 Requires: dummy_netd
 
+# WiFi suspend
+Requires: sailfish-connman-plugin-suspend
+
 # Vibra
 Requires: ngfd-plugin-native-vibrator
 Requires: libngf-qt5-qtfeedback
