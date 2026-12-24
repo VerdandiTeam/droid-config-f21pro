@@ -1,0 +1,11 @@
+[Unit]
+Description=Mount for /vendor/lib64/libcam.halsensor.so
+Before=local-fs.target systemd-modules-load.service
+[Mount]
+What=/usr/libexec/droid-hybris/vendor/lib64/libcam.halsensor.so
+Where=/vendor/lib64/libcam.halsensor.so
+Type=none
+Options=bind
+TimeoutSec=10
+[Install]
+WantedBy=local-fs.target
