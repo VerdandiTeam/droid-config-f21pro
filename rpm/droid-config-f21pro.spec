@@ -26,6 +26,9 @@ Obsoletes: ofono-configs-binder
 
 %define android_version_major 11
 
+%global __requires_exclude_from ^/usr/libexec/droid-hybris/vendor/.*$
+%global __provides_exclude_from ^/usr/libexec/droid-hybris/vendor/.*$
+
 # /odm/lib*/*.so are empty mount points for bind mounts of read-only /system
 # libs. They are %%ghost (extra-files.files) so upgrades don't write through
 # the active bind mounts; create the missing ones here instead.
